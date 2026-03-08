@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luna Restaurant — Demo Project by Ceren</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0d0b08; --cream: #f5f0e8; --gold: #c9a84c; --muted: #8a7a60; --border: #2a2418; }
+    body { background: var(--bg); color: var(--cream); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+
+    /* BACK BUTTON */
+    .back-btn { position: fixed; top: 1.5rem; left: 2rem; z-index: 100; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); text-decoration: none; letter-spacing: 0.1em; border: 1px solid var(--border); padding: 0.6rem 1.2rem; background: rgba(13,11,8,0.8); backdrop-filter: blur(10px); transition: border-color 0.2s; }
+    .back-btn:hover { border-color: var(--gold); }
+
+    /* DEMO BADGE */
+    .demo-badge { position: fixed; top: 1.5rem; right: 2rem; z-index: 100; font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--bg); background: var(--gold); padding: 0.5rem 1rem; letter-spacing: 0.1em; }
+
+    /* HERO */
+    .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%); }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 10vw, 9rem); font-weight: 300; line-height: 0.9; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 0.95rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+    .hero-line { width: 1px; height: 80px; background: linear-gradient(to bottom, var(--gold), transparent); margin: 0 auto; opacity: 0; animation: fadeIn 1s 1.2s forwards; }
+
+    /* MENU SECTION */
+    .section { padding: 6rem 4rem; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); margin-bottom: 4rem; }
+    .menu-item { background: var(--bg); padding: 2.5rem 2rem; }
+    .menu-item:hover { background: #13100c; }
+    .menu-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .menu-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+    .menu-price { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--gold); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-visual { aspect-ratio: 3/4; background: linear-gradient(160deg, #1a1508 0%, #0d0b08 100%); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+    .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; }
+    .about-text h2 em { font-style: italic; color: var(--gold); }
+    .about-text p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+    /* CTA */
+    .cta-section { text-align: center; padding: 6rem 2rem; border-top: 1px solid var(--border); }
+    .cta-section h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 300; margin-bottom: 1.5rem; }
+    .cta-section p { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+    .btn-gold { background: var(--gold); color: var(--bg); padding: 1rem 2.5rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: opacity 0.2s; }
+    .btn-gold:hover { opacity: 0.85; }
+
+    footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+    footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 768px) {
+      .section { padding: 4rem 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">← Back to Portfolio</a>
+  <div class="demo-badge">DEMO PROJECT</div>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Est. 2019 · Fine Dining · Toronto</p>
+    <h1 class="hero-title">Luna<br/><em>Restaurant</em></h1>
+    <p class="hero-sub">Where every meal becomes a memory</p>
+    <div class="hero-line"></div>
+  </section>
+
+  <div style="max-width:1100px; margin:0 auto;">
+    <section class="section">
+      <p class="section-label">— Our Menu</p>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <h3 class="menu-name">Truffle Risotto</h3>
+          <p class="menu-desc">Creamy arborio rice with black truffle, aged parmesan, and fresh herbs from our garden.</p>
+          <p class="menu-price">$38</p>
+        </div>
+        <div class="menu-item">
+          <h3 class="menu-name">Seared Salmon</h3>
+          <p class="menu-desc">Atlantic salmon with lemon butter sauce, seasonal vegetables, and wild rice blend.</p>
+          <p class="menu-price">$42</p>
+        </div>
+        <div class="menu-item">
+          <h3 class="menu-name">Wagyu Tenderloin</h3>
+          <p class="menu-desc">8oz A5 wagyu with truffle jus, roasted bone marrow, and heirloom carrots.</p>
+          <p class="menu-price">$85</p>
+        </div>
+        <div class="menu-item">
+          <h3 class="menu-name">Burrata Salad</h3>
+          <p class="menu-desc">Fresh burrata, heirloom tomatoes, basil oil, and aged balsamic reduction.</p>
+          <p class="menu-price">$22</p>
+        </div>
+        <div class="menu-item">
+          <h3 class="menu-name">Lobster Bisque</h3>
+          <p class="menu-desc">Velvety Maine lobster soup with cognac cream and chive oil.</p>
+          <p class="menu-price">$28</p>
+        </div>
+        <div class="menu-item">
+          <h3 class="menu-name">Chocolate Fondant</h3>
+          <p class="menu-desc">Warm dark chocolate with vanilla bean ice cream and gold dust.</p>
+          <p class="menu-price">$18</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual">🌙</div>
+        <div class="about-text">
+          <h2>A story of <em>passion</em> and flavor</h2>
+          <p>Luna was born from a simple belief: that food is more than sustenance — it is art, memory, and connection. Our chefs bring decades of experience from Michelin-starred kitchens around the world.</p>
+          <p>Every dish is crafted with locally sourced ingredients, prepared with intention, and served with warmth. We believe the finest meals are shared ones.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-section">
+    <h2>Reserve Your Table</h2>
+    <p>Join us for an unforgettable dining experience</p>
+    <a href="#" class="btn-gold" onclick="alert('This is a demo project by Ceren! 🍽️')">Make a Reservation</a>
+  </section>
+
+  <footer>
+    <p>© 2026 Luna Restaurant — Demo Project</p>
+    <p>Designed & Built by <a href="index.html" style="color:var(--gold); text-decoration:none;">Ceren</a> · cerendev.github.io</p>
+  </footer>
+</body>
+</html>
